@@ -352,8 +352,8 @@ class AttackLane:
 # ==========================================
 st.set_page_config(page_title="WS 万能斩杀模拟器", page_icon="🃏", layout="wide")
 
-st.title("🃏 Weiß Schwarz 万能斩杀模拟器")
-st.markdown("基于事件驱动架构的 WS 引擎。自由拼接所有前沿机制！")
+st.title("🃏 Weiß Schwarz 斩杀模拟器")
+st.markdown("基于事件驱动架构的 WS 引擎。自由选择组合攻击机制！")
 
 # --- 侧边栏：状态设置 ---
 with st.sidebar:
@@ -398,7 +398,7 @@ with st.sidebar:
 # --- 主界面：全局光环区 ---
 st.header("🌐 全局光环/Buff设定")
 global_cancel_auras_list = []
-if st.checkbox("赋予光环：只要有伤害被取消，就额外烧血 (如 Ave Mujica 传火 / 小栗帽事件)"):
+if st.checkbox("赋予光环：只要有伤害被取消，就额外烧血 (如小栗帽事件)"):
     aura_dmg = st.number_input("每次触发烧几点？", min_value=1, value=1)
     global_cancel_auras_list.append((aura_cancel_burn, [aura_dmg]))
 
@@ -551,4 +551,5 @@ if st.button("🚀 开始运行斩杀模拟", use_container_width=True, type="pr
         m1, m2, m3 = st.columns(3)
         m1.metric(label="模拟总次数", value=f"{iterations:,}")
         m2.metric(label="🎯 最终斩杀成功率", value=f"{win_rate:.2f}%")
+
         m3.metric(label="🎲 停牌于 3级6血 概率", value=f"{rate_3_6:.2f}%", help="即'卡更抽死'概率，实战中可视作变相斩杀。")
